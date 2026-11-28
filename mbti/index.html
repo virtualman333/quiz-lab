@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#7166F0">
 <title>MBTI 16 型人格测试（93 题原版）｜免费在线，含 24 题精简版</title>
-<meta name="description" content="免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，纯本地计算不上传数据。">
+<meta name="description" content="免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，答案不上传。">
 <meta name="keywords" content="MBTI测试,16型人格,MBTI93题,性格测试,INTJ,ENFP">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="测试实验室">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="测试实验室">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="MBTI 16 型人格测试（93 题原版）｜免费在线，含 24 题精简版">
-<meta property="og:description" content="免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，纯本地计算不上传数据。">
+<meta property="og:description" content="免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，答案不上传。">
 <meta property="og:url" content="https://quiz.virtualman.top/mbti/">
 <meta property="og:image" content="https://quiz.virtualman.top/assets/og-mbti.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="MBTI 16 型人格｜MBTI · 16 Personality Types">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MBTI 16 型人格测试（93 题原版）｜免费在线，含 24 题精简版">
-<meta name="twitter:description" content="免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，纯本地计算不上传数据。">
+<meta name="twitter:description" content="免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，答案不上传。">
 <meta name="twitter:image" content="https://quiz.virtualman.top/assets/og-mbti.png">
 <meta name="twitter:image:alt" content="MBTI 16 型人格">
 <script type="application/ld+json">
@@ -44,7 +44,7 @@
       "@id": "https://quiz.virtualman.top/mbti/#webpage",
       "url": "https://quiz.virtualman.top/mbti/",
       "name": "MBTI 16 型人格测试（93 题原版）｜免费在线，含 24 题精简版",
-      "description": "免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，纯本地计算不上传数据。",
+      "description": "免费 MBTI 测试：93 题原版题库 + 官方计分表，正反表述交叉分布，给出 16 型人格、四维倾向强度与成长建议。另含 24 题精简版，1 分钟出结果，答案不上传。",
       "inLanguage": "zh-CN",
       "isPartOf": {
         "@id": "https://quiz.virtualman.top/#website"
@@ -194,6 +194,20 @@
   footer{border-top:1px solid var(--brd);margin-top:38px;padding-top:20px;
     color:var(--tx-3);font-size:11.5px;line-height:1.9;text-align:center}
   footer a{color:var(--tx-3)}
+  .site-stats{max-width:760px;margin:0 auto;padding-top:16px;border-top:1px solid var(--brd)}
+  .ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;min-width:0}
+  .ss-head b{font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:var(--tx-3);flex:none}
+  .ss-head span{font-size:10px;color:var(--tx-3);opacity:.75}
+  .ss-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px}
+  .ss-i{border:1px solid var(--brd);border-radius:10px;padding:9px 4px;background:rgba(127,127,160,.05);text-align:center;min-width:0}
+  .ss-i b{display:block;font-size:15.5px;font-weight:700;line-height:1.25;color:var(--tx);font-variant-numeric:tabular-nums}
+  .ss-i span{display:block;font-size:10px;color:var(--tx-3);margin-top:3px;white-space:nowrap}
+  .ss-bars{display:flex;align-items:flex-end;gap:3px;height:44px;margin-bottom:8px;padding-bottom:1px;border-bottom:1px solid var(--brd)}
+  .ss-bars i{flex:1;min-width:0;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--brand-2),rgba(113,102,240,.3))}
+  .ss-bars i.z{background:rgba(127,127,160,.22)}
+  .ss-bars i:hover{filter:brightness(1.28)}
+  .ss-note{margin:0;font-size:10.5px;line-height:1.7;color:var(--tx-3);text-align:center}
+  .hidden{display:none!important}
   @media(min-width:640px){
     .rel{grid-template-columns:1fr 1fr 1fr}
     .dims{grid-template-columns:1fr 1fr}
@@ -237,7 +251,42 @@
 <footer>
   <p>本测评结果仅供自我探索参考，不构成心理诊断或医疗建议。</p>
   <p><a href="/">返回测试实验室</a> · <a href="/#about">关于测评</a> · <a href="/#faqList">常见问题</a></p>
-  <p>© 测试实验室 · 所有数据仅保存在你的浏览器本地</p>
+  <p>© 测试实验室 · 答题与报告仅保存在你的浏览器本地</p>
 </footer>
+<div class="site-stats hidden" id="siteStats">
+  <div class="ss-head"><b>站点访问</b><span id="ssUpd"></span></div>
+  <div class="ss-grid">
+    <div class="ss-i"><b id="ssPv">—</b><span>总访问量</span></div>
+    <div class="ss-i"><b id="ssUv">—</b><span>独立访客</span></div>
+    <div class="ss-i"><b id="ssToday">—</b><span>今日访问</span></div>
+    <div class="ss-i"><b id="ssDays">—</b><span>运行天数</span></div>
+  </div>
+  <div class="ss-bars" id="ssBars" aria-hidden="true"></div>
+  <p class="ss-note">数据来自服务器访问日志 · 仅累计访问次数与独立 IP 数，不记录任何答题内容</p>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('siteStats'); if (!box) return;
+  function num(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  try {
+    fetch('/stats.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (!s || typeof s.pv !== 'number') return;
+      document.getElementById('ssPv').textContent = num(s.pv);
+      document.getElementById('ssUv').textContent = num(s.uv || 0);
+      document.getElementById('ssToday').textContent = num(s.todayPv || 0);
+      document.getElementById('ssDays').textContent = (s.days || 0) + ' 天';
+      document.getElementById('ssUpd').textContent = s.updated ? '更新于 ' + String(s.updated).slice(5) : '';
+      var list = s.daily || [], max = 1;
+      list.forEach(function (b) { if ((b.pv || 0) > max) max = b.pv; });
+      document.getElementById('ssBars').innerHTML = list.map(function (b) {
+        var pv = b.pv || 0;
+        var h = pv ? Math.max(11, Math.round(pv / max * 100)) : 3;
+        return '<i' + (pv ? '' : ' class="z"') + ' style="height:' + h + '%" title="' + b.d + ' · ' + pv + ' 次访问 / ' + (b.uv || 0) + ' 位访客"></i>';
+      }).join('');
+      box.classList.remove('hidden');
+    }).catch(function () { });
+  } catch (e) { }
+})();
+</script>
 </body>
 </html>

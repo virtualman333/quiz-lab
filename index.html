@@ -344,6 +344,19 @@
     .t16-grid{grid-template-columns:repeat(4,1fr)}
   }
   .site-foot{text-align:center;color:var(--tx-3);font-size:11.5px;line-height:1.9;margin-top:24px;padding-top:18px;border-top:1px solid var(--card-brd);overflow-wrap:anywhere}
+  .site-stats{margin-top:20px;border-top:1px solid var(--card-brd);padding-top:16px}
+  .ss-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;min-width:0}
+  .ss-head b{font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:var(--tx-3);flex:none}
+  .ss-head span{font-size:10px;color:var(--tx-3);opacity:.75;overflow-wrap:anywhere}
+  .ss-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px}
+  .ss-i{border:1px solid var(--card-brd);border-radius:10px;padding:9px 4px;background:rgba(127,127,160,.05);text-align:center;min-width:0}
+  .ss-i b{display:block;font-size:15.5px;font-weight:700;line-height:1.25;color:var(--tx);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .ss-i span{display:block;font-size:10px;color:var(--tx-3);margin-top:3px;white-space:nowrap}
+  .ss-bars{display:flex;align-items:flex-end;gap:3px;height:44px;margin-bottom:8px;padding-bottom:1px;border-bottom:1px solid var(--card-brd)}
+  .ss-bars i{flex:1;min-width:0;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--brand-2),rgba(113,102,240,.3));transition:height .35s}
+  .ss-bars i.z{background:rgba(127,127,160,.22)}
+  .ss-bars i:hover{filter:brightness(1.28)}
+  .ss-note{margin:0;font-size:10.5px;line-height:1.7;color:var(--tx-3);text-align:center;overflow-wrap:anywhere}
   .site-foot p{margin:0 0 6px}
   .site-foot a{color:var(--brand-2);text-decoration:none}
   .ns-box{margin:16px 0;padding:16px;border-radius:14px;border:1px solid var(--card-brd);background:var(--card);color:var(--tx-2);font-size:13px;line-height:1.9}
@@ -582,7 +595,7 @@
 </header>
 
 <main>
-  <noscript><div class="ns-box"><strong>测试实验室 · 在线心理测评</strong><p>本站提供 MBTI 16 型人格（93 题原版）、大五人格 OCEAN、DISC 行为风格、霍兰德职业兴趣 RIASEC 与心理状态自评（PHQ-9 / GAD-7 / PSS-10）五个测评，答题、计分与报告均在你的浏览器本地完成，不上传任何数据。请开启 JavaScript 以开始测试。</p></div></noscript>
+  <noscript><div class="ns-box"><strong>测试实验室 · 在线心理测评</strong><p>本站提供 MBTI 16 型人格（93 题原版）、大五人格 OCEAN、DISC 行为风格、霍兰德职业兴趣 RIASEC 与心理状态自评（PHQ-9 / GAD-7 / PSS-10）五个测评，答题、计分与报告均在你的浏览器本地完成，不上传任何答案。请开启 JavaScript 以开始测试。</p></div></noscript>
 
   <!-- ============ HOME ============ -->
   <section id="home" aria-label="测评首页">
@@ -681,8 +694,20 @@
     <footer class="site-foot">
       <p>本站测评结果仅供自我探索参考，不构成心理诊断或医疗建议。</p>
       <p><a href="#about">关于测评</a> · <a href="#faqList" onclick="document.getElementById('faqList').open=true">常见问题</a> · <a href="https://virtualman.top/">返回主站</a></p>
-      <p>© 测试实验室 · 所有数据仅保存在你的浏览器本地</p>
+      <p>© 测试实验室 · 答题与报告仅保存在你的浏览器本地</p>
     </footer>
+
+    <div class="site-stats hidden" id="siteStats">
+      <div class="ss-head"><b>站点访问</b><span id="ssUpd"></span></div>
+      <div class="ss-grid">
+        <div class="ss-i"><b id="ssPv">—</b><span>总访问量</span></div>
+        <div class="ss-i"><b id="ssUv">—</b><span>独立访客</span></div>
+        <div class="ss-i"><b id="ssToday">—</b><span>今日访问</span></div>
+        <div class="ss-i"><b id="ssDays">—</b><span>运行天数</span></div>
+      </div>
+      <div class="ss-bars" id="ssBars" aria-hidden="true"></div>
+      <p class="ss-note">数据来自服务器访问日志 · 仅累计访问次数与独立 IP 数，不记录任何答题内容</p>
+    </div>
   </section>
 
   <!-- ============ QUIZ ============ -->

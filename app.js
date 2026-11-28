@@ -495,6 +495,33 @@ function migrateOld() {
   lsSet(K_MIG, 1);
 }
 
+/* ============ 站点访问数据 ============ */
+function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function loadStats() {
+  const box = $('siteStats'); if (!box) return;
+  const done = s => {
+    if (!s || typeof s.pv !== 'number') return;
+    $('ssPv').textContent = fmtNum(s.pv);
+    $('ssUv').textContent = fmtNum(s.uv || 0);
+    $('ssToday').textContent = fmtNum(s.todayPv || 0);
+    $('ssDays').textContent = (s.days || 0) + ' 天';
+    $('ssUpd').textContent = s.updated ? '更新于 ' + String(s.updated).slice(5) : '';
+    const list = s.daily || [];
+    const max = Math.max(1, list.reduce((m, b) => Math.max(m, b.pv || 0), 0));
+    $('ssBars').innerHTML = list.map(b => {
+      const pv = b.pv || 0;
+      const h = pv ? Math.max(11, Math.round(pv / max * 100)) : 3;
+      return '<i' + (pv ? '' : ' class="z"') + ' style="height:' + h + '%" title="' + esc(b.d) + ' · ' +
+        pv + ' 次访问 / ' + (b.uv || 0) + ' 位访客"></i>';
+    }).join('');
+    box.classList.remove('hidden');
+  };
+  try {
+    fetch('/stats.json', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null).then(done).catch(() => { });
+  } catch (e) { }
+}
+
 /* 直达链接：/?t=mbti&v=full（落地页 CTA 与分享链接用） */
 function applyDeepLink() {
   let t = null, v = null;
@@ -511,3 +538,4 @@ migrateOld();
 applyTheme((() => { try { return localStorage.getItem(K_THEME); } catch (e) { return null; } })() || 'dark');
 show('home');
 applyDeepLink();
+loadStats();
