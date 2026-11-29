@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# 访问统计是 JSON 接口，不需要被索引
+Disallow: /stats.json
+
 Sitemap: https://quiz.virtualman.top/sitemap.xml

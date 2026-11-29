@@ -21,6 +21,8 @@ const saveRecs = a => lsSet(K_REC, a);
 
 let curTest = null, curVariant = null, questions = [], answers = [], idx = 0, startTs = 0;
 let currentRec = null, toastTimer = null;
+/* 防连点：推进定时器只允许最后一次点击生效，交卷只允许发生一次 */
+let advTimer = null, advToken = 0, finishing = false, lastNavTs = { next: 0, prev: 0 };
 
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2300); }
 
@@ -90,6 +92,7 @@ function startQuiz(testId, variantId, restore) {
   const t = byId(testId); if (!t) return;
   const v = t.variants.find(x => x.id === variantId) || t.variants[0];
   curTest = t; curVariant = v; questions = v.qs;
+  finishing = false; lastNavTs = { next: 0, prev: 0 }; cancelAdv();
   if (restore && Array.isArray(restore.answers)) {
     answers = restore.answers.slice(0, questions.length);
     while (answers.length < questions.length) answers.push(null);
@@ -148,11 +151,28 @@ function renderQ() {
   lsSet(K_DRAFT, { testId: curTest.id, variantId: curVariant.id, answers, idx, startTs });
 }
 
+/* 取消尚未落地的自动推进（翻页、重开、交卷时都必须调用） */
+function cancelAdv() { if (advTimer) { clearTimeout(advTimer); advTimer = null; } advToken++; }
+
 function pick(v) {
-  answers[idx] = v; renderQ();
-  setTimeout(() => { if (idx < questions.length - 1) { idx++; renderQ(); } else finish(); }, 170);
+  if (finishing) return;
+  answers[idx] = v;
+  renderQ();
+  const token = ++advToken;
+  if (advTimer) clearTimeout(advTimer);
+  advTimer = setTimeout(() => {
+    advTimer = null;
+    if (token !== advToken) return;   // 已被后一次点击或翻页取代，不再推进
+    if (idx < questions.length - 1) { idx++; renderQ(); }
+    else finish();
+  }, 170);
 }
 function nextQ() {
+  if (finishing) return;
+  const now = Date.now();
+  if (now - lastNavTs.next < 160) return;  // 连点两下「下一题」不会跳过一题
+  lastNavTs.next = now;
+  cancelAdv();
   const left = answers.filter(x => x === null || x === undefined).length;
   if (idx < questions.length - 1) { idx++; renderQ(); }
   else if (left > 0) {
@@ -160,11 +180,22 @@ function nextQ() {
     idx = first; renderQ(); toast('还有 ' + left + ' 题未作答，已跳到第一处');
   } else finish();
 }
-function prevQ() { if (idx > 0) { idx--; renderQ(); } }
+function prevQ() {
+  if (finishing) return;
+  const now = Date.now();
+  if (now - lastNavTs.prev < 160) return;
+  lastNavTs.prev = now;
+  cancelAdv();
+  if (idx > 0) { idx--; renderQ(); }
+}
 
 function finish() {
+  if (finishing) return;
   const left = answers.filter(x => x === null || x === undefined).length;
   if (left > 0) { idx = answers.findIndex(x => x === null || x === undefined); renderQ(); toast('还有 ' + left + ' 题未作答，请先完成'); return; }
+
+  finishing = true;
+  cancelAdv();
 
   const r = curTest.compute(answers.slice(), questions, curVariant.id);
   const rec = {
